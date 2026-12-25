@@ -12,7 +12,7 @@ export default function Register() {
     try {
       await apiClient.post('/auth/register', formData);
       navigate('/login');
-    } catch (err) {
+    } catch {
       setError('Registration failed. Email might be in use.');
     }
   };

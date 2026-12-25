@@ -22,7 +22,10 @@ export default function Dashboard() {
   };
 
   useEffect(() => {
-    fetchApplications();
+    apiClient.get('/applications')
+      .then((response) => setApplications(response.data))
+      .catch((err) => console.error("Failed to fetch applications", err))
+      .finally(() => setLoading(false));
   }, []);
 
   const handleAdd = async (e) => {
