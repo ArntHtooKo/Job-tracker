@@ -63,7 +63,7 @@ infra/      docker-compose.yml for PostgreSQL and LocalStack (S3)
 
 ## Before deploying
 
-- Change the PostgreSQL password in `infra/docker-compose.yml`. The file currently sets a placeholder value.
+- Change the PostgreSQL password. `backend/compose.yaml` uses a simple placeholder password, and `infra/docker-compose.yml` sets its own.
 - Move secrets out of `application.properties` and into environment variables.
 
 ## Author
