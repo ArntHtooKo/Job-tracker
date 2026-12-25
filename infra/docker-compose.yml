@@ -4,7 +4,7 @@ services:
     container_name: jobtracker-db
     environment:
       POSTGRES_USER: jobtracker_user
-      POSTGRES_PASSWORD: jobtracker_password
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in infra/.env}
       POSTGRES_DB: jobtracker_db
     ports:
       - "5432:5432"

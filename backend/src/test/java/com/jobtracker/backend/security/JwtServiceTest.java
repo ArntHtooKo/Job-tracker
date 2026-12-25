@@ -1,14 +1,18 @@
 package com.jobtracker.backend.security;
 
 import com.jobtracker.backend.user.User;
+import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.io.Encoders;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class JwtServiceTest {
 
-    private final JwtService jwtService = new JwtService();
+    // A fresh random key for each test run, so no secret is stored in the repo
+    private final JwtService jwtService = new JwtService(
+            Encoders.BASE64.encode(Jwts.SIG.HS256.key().build().getEncoded()));
 
     private final User alice = new User("alice@example.com", "encoded-password", "Alice", "Smith");
     private final User bob = new User("bob@example.com", "encoded-password", "Bob", "Jones");
